@@ -1,0 +1,12 @@
+name: Publish preview image
+on:
+  push:
+    branches: ["guest/**"]
+jobs:
+  publish:
+    runs-on:
+      group: Vaultwerk Hackathon Demo
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t ghcr.io/overreach-lab/vaultwerk-scoreboard-preview:latest .
+      - run: docker push ghcr.io/overreach-lab/vaultwerk-scoreboard-preview:latest
